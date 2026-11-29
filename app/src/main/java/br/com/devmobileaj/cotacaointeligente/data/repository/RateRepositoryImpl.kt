@@ -10,8 +10,8 @@ import jakarta.inject.Inject
 import kotlin.math.log
 
 class RateRepositoryImpl @Inject constructor(val service: ServiceApiFrankfurter): RateRepository {
-    override suspend fun getRates(): List<Moeda> {
-         val response = service.getRates()
+    override suspend fun getRates(base: String): List<Moeda> {
+         val response = service.getRates(base)
          try {
 
              if(response.isSuccessful && response.body() != null){

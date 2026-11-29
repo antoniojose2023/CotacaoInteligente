@@ -5,6 +5,6 @@ import br.com.devmobileaj.cotacaointeligente.domain.Moeda
 
 interface RateRepository {
 
-   suspend fun getRates(): List<Moeda>
+   suspend fun getRates(base: String): List<Moeda>
 
 }

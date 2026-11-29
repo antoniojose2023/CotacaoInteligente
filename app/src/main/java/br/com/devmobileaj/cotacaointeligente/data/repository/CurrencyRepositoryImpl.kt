@@ -1,0 +1,12 @@
+package br.com.devmobileaj.cotacaointeligente.data.repository
+
+import br.com.devmobileaj.cotacaointeligente.data.local.CurrencyDao
+import br.com.devmobileaj.cotacaointeligente.domain.Moeda
+import javax.inject.Inject
+
+class CurrencyRepositoryImpl @Inject constructor(private val currencyDao: CurrencyDao) {
+    suspend fun salvar(currency: Moeda){
+        return currencyDao.salvar(currency)
+    }
+
+}

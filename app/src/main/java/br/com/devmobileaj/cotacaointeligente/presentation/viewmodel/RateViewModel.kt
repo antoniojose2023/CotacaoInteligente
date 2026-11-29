@@ -17,13 +17,10 @@ class RateViewModel @Inject constructor(val useCase: RateUseCase) : ViewModel(){
        private val _state = MutableStateFlow(emptyList<Moeda>())
        var state : StateFlow<List<Moeda>> = _state
 
-       init {
-           getRates()
-       }
 
-      fun getRates(){
+      fun getRates(base: String = "BRL"){
           viewModelScope.launch {
-               _state.value = useCase.invoke()
+               _state.value = useCase.invoke(base)
           }
       }
 }

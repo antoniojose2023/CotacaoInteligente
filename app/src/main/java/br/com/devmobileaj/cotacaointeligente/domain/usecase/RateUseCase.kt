@@ -5,5 +5,5 @@ import javax.inject.Inject
 
 
 class RateUseCase @Inject constructor(val repository: RateRepository) {
-     suspend operator fun invoke() = repository.getRates()
+     suspend operator fun invoke(base: String) = repository.getRates(base)
 }
