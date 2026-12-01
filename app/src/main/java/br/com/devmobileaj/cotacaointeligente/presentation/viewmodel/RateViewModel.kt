@@ -2,6 +2,7 @@ package br.com.devmobileaj.cotacaointeligente.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import br.com.devmobileaj.cotacaointeligente.data.repository.CurrencyRepositoryImpl
 import br.com.devmobileaj.cotacaointeligente.domain.Moeda
 import br.com.devmobileaj.cotacaointeligente.domain.usecase.RateUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -12,15 +13,20 @@ import java.util.Collections.emptyList
 import javax.inject.Inject
 
 @HiltViewModel
-class RateViewModel @Inject constructor(val useCase: RateUseCase) : ViewModel(){
+class RateViewModel @Inject constructor(private val useCase: RateUseCase, private val currencyRepositoryImpl: CurrencyRepositoryImpl) : ViewModel(){
 
-       private val _state = MutableStateFlow(emptyList<Moeda>())
+       private val _state = MutableStateFlow<List<Moeda>>(emptyList())
        var state : StateFlow<List<Moeda>> = _state
 
 
       fun getRates(base: String = "BRL"){
           viewModelScope.launch {
-               _state.value = useCase.invoke(base)
+               val list = useCase.invoke(base)
+               _state.value = list
+
+              if(list.isNotEmpty()){
+                    currencyRepositoryImpl.salvar(list)
+              }
           }
       }
 }
