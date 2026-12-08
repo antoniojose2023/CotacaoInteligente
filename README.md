@@ -376,12 +376,9 @@ GEMINI_API_KEY=sua_chave_aqui
 ---
  
 ## 🗺️ Próximos passos
- 
-- [ ] Renderizar o relatório em **Markdown** (hoje os marcadores `#` e `**` aparecem como texto puro).
 - [ ] Evitar duplicidade no histórico: com `id` autogerado, o `REPLACE` não impede registros repetidos — uma chave composta (`data` + `simbolo` + `cotacao`) resolveria.
 - [ ] Selecionar os **100 registros mais recentes** (`take(100)` em vez de `takeLast(100)`, já que a consulta é `ORDER BY data DESC`).
 - [ ] Anotar os provedores do Hilt com `@Singleton` (Retrofit e Database) para reutilizar as mesmas instâncias.
-- [ ] Usar `@Binds` para ligar `RateRepository` → `RateRepositoryImpl` e injetar a abstração também no caso de uso.
 - [ ] Migrar para o **Firebase AI Logic**, aproveitando o `google-services` já configurado e evitando a chave da API embarcada no APK.
 - [ ] Tratar estados de carregamento e erro também na Home.
 - [ ] Testes unitários para ViewModels, caso de uso e repositórios.
