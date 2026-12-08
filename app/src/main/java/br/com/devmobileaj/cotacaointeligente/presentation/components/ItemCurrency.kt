@@ -16,6 +16,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import br.com.devmobileaj.cotacaointeligente.domain.Moeda
+import br.com.devmobileaj.util.FormatterCurrency
 
 @Composable
 fun ItemCurrency(modifier: Modifier = Modifier, item: Moeda){
@@ -41,7 +42,20 @@ fun ItemCurrency(modifier: Modifier = Modifier, item: Moeda){
                 Text(text = item.simbolo)
 
                 Text(
-                    text = item.valor.toString(),
+                    text = " - ",
+                    modifier = Modifier.padding(start = 4.dp)
+                )
+
+                Text(
+                    text = item.cotacao,
+                    modifier = Modifier.padding(start = 4.dp)
+                )
+
+
+                //formatar
+
+                Text(
+                    text = FormatterCurrency.formatCurrency(item.valor),
                     modifier = Modifier.padding(start = 4.dp)
                 )
 
