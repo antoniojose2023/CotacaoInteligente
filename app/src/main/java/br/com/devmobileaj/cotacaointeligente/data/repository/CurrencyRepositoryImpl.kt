@@ -9,4 +9,8 @@ class CurrencyRepositoryImpl @Inject constructor(private val currencyDao: Curren
         return currencyDao.salvar(currencies)
     }
 
+    suspend fun getCurrencies(): List<Moeda>{
+        return currencyDao.getCurrencies()
+    }
+
 }

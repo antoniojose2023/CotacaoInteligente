@@ -12,7 +12,7 @@ interface CurrencyDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun salvar(currency: List<Moeda>)
 
-    @Query("SELECT * FROM currency")
+    @Query("SELECT * FROM currency ORDER BY data DESC")
     suspend fun getCurrencies(): List<Moeda>
 
 

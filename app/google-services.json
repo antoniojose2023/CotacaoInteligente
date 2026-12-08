@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "616043606806",
+    "project_id": "registros-pagamentos",
+    "storage_bucket": "registros-pagamentos.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:616043606806:android:1a91d773cf4bc4e63fd637",
+        "android_client_info": {
+          "package_name": "br.com.antoniodev.registropagamentos"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCkzoXJwSBGenXQ-PP0Dj2OPmlEUdq6CM4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:616043606806:android:bad9bf0d4c9793a73fd637",
+        "android_client_info": {
+          "package_name": "br.com.devmobileaj.cotacaointeligente"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCkzoXJwSBGenXQ-PP0Dj2OPmlEUdq6CM4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -13,6 +13,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -24,6 +25,8 @@ class MainActivity : ComponentActivity() {
                    SetupNavigation(rateViewModel)
             }
         }
+
+
     }
 }
 
