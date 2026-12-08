@@ -15,7 +15,7 @@
  
 | Splash | Cotações | Gerando análise | Relatório da IA |
 |:---:|:---:|:---:|:---:|
-| <img src="screenshots/splashscreen.png" width="200"/> | <img src="screenshots/home.png" width="200"/> | <img src="screenshots/carregando_tela_analise.png" width="200"/> | <img src="screenshots/analise.png" width="200"/> |
+| <img width="1080" height="2424" alt="splashscreen" src="https://github.com/user-attachments/assets/16192307-3d43-417a-8c95-0f1770cec04f" /> | <img width="1080" height="2424" alt="home" src="https://github.com/user-attachments/assets/7003c057-d969-4cef-9104-5f0110526d11" /> | <img width="1080" height="2424" alt="carregando tela analise" src="https://github.com/user-attachments/assets/9565175b-e434-4e81-95c9-2fcc60ef62c2" /> | <img width="1080" height="2424" alt="analise" src="https://github.com/user-attachments/assets/a3694d1a-4190-4506-a6a1-b7e3a31f778c" /> |
  
 1. **Splash** – apresentação do app por 2,5 s antes de navegar para a Home.
 2. **Home** – lista de cotações com filtro por moeda base (**BRL**, **USD**, **EUR**). Cada consulta é persistida no banco local.
