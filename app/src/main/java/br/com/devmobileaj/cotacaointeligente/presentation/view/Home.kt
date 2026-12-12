@@ -36,6 +36,7 @@ import androidx.navigation.NavController
 import br.com.devmobileaj.cotacaointeligente.domain.Moeda
 import br.com.devmobileaj.cotacaointeligente.presentation.components.ItemCurrency
 import br.com.devmobileaj.cotacaointeligente.presentation.navigation.StateScreen
+import br.com.devmobileaj.cotacaointeligente.presentation.uistate.UiStateRate
 import br.com.devmobileaj.cotacaointeligente.presentation.viewmodel.RateViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -49,8 +50,9 @@ fun Home(navController: NavController, rateViewModel: RateViewModel = hiltViewMo
         rateViewModel.getRates(stateCurrency)
     }
 
-    //Dados da Api
-    val currency by rateViewModel.state.collectAsState()
+
+    val uiStateRate by rateViewModel.state.collectAsState()
+
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -135,16 +137,35 @@ fun Home(navController: NavController, rateViewModel: RateViewModel = hiltViewMo
                 }
             }
 
-            LazyColumn(
-                 modifier = Modifier.fillMaxSize()
-            ) {
 
-                items(currency){ item->
-                     ItemCurrency(modifier = Modifier.padding(8.dp), item = item)
-                }
+            when(uiStateRate){
+                 is UiStateRate.Loading -> {
+
+                 }
+                 is UiStateRate.OnSucess -> {
+                    val listRate = (uiStateRate as UiStateRate.OnSucess).list as MutableList<Moeda>
+
+                     LazyColumn(
+                         modifier = Modifier.fillMaxSize()
+                     ) {
+
+                         items(listRate){ item->
+                             ItemCurrency(modifier = Modifier.padding(8.dp), item = item)
+                         }
+
+                     }
+                 }
+                 is UiStateRate.OnError -> {
+                     val msg = (uiStateRate as UiStateRate.OnError).mensage
+                     Text(
+                         text = msg,
+                         modifier = Modifier.fillMaxWidth().padding(16.dp).background(Color.Red, shape = RoundedCornerShape(8.dp)),
+                         color = Color.White,
+                         fontSize = 18.sp
+                     )
+                 }
 
             }
-
         }
 
     }
