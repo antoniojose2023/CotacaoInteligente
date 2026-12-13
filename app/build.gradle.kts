@@ -82,11 +82,12 @@ dependencies {
 
 
     val room_version = "3.0.3"
-
     implementation("androidx.room3:room3-runtime:$room_version")
     ksp("androidx.room3:room3-compiler:$room_version")
 
 
     implementation("com.google.ai.client.generativeai:generativeai:0.9.0")
+
+    implementation("com.valentinilk.shimmer:compose-shimmer:1.5.0")
 
 }

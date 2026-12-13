@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -37,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
+import br.com.devmobileaj.cotacaointeligente.presentation.components.ItemSkeletonResponseAnalise
 import br.com.devmobileaj.cotacaointeligente.presentation.ui.theme.CinzaClaro
 import br.com.devmobileaj.cotacaointeligente.presentation.ui.theme.VerdeEscuro
 import br.com.devmobileaj.cotacaointeligente.presentation.uistate.UiStateAnalise
@@ -129,25 +131,27 @@ fun Analise(
                     when(uiState){
                         is UiStateAnalise.Loading-> {
 
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(200.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
+                            ItemSkeletonResponseAnalise()
 
-                                CircularProgressIndicator(
-                                    modifier = Modifier.padding(top = 16.dp),
-                                    color = VerdeEscuro
-                                )
-
-                                Text(
-                                    "Gerando relatório com IA...",
-                                     modifier = Modifier.padding(16.dp),
-                                     fontSize = 14.sp
-                                )
-
-                            }
+//                            Column(
+//                                modifier = Modifier
+//                                    .fillMaxWidth()
+//                                    .height(200.dp),
+//                                horizontalAlignment = Alignment.CenterHorizontally
+//                            ) {
+//
+//                                CircularProgressIndicator(
+//                                    modifier = Modifier.padding(top = 16.dp),
+//                                    color = VerdeEscuro
+//                                )
+//
+//                                Text(
+//                                    "Gerando relatório com IA...",
+//                                     modifier = Modifier.padding(16.dp),
+//                                     fontSize = 14.sp
+//                                )
+//
+//                            }
 
                         }
                         is UiStateAnalise.OnSuccess -> {

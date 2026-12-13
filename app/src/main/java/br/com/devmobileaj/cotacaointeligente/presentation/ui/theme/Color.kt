@@ -12,3 +12,4 @@ val Pink40 = Color(0xFF7D5260)
 
 val CinzaClaro = Color(0xFFE8E4E8)
 val VerdeEscuro = Color(0xFF077354)
+val VerdeDark = Color(0xFF0F5C4D)

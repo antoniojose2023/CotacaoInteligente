@@ -35,7 +35,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import br.com.devmobileaj.cotacaointeligente.domain.Moeda
 import br.com.devmobileaj.cotacaointeligente.presentation.components.ItemCurrency
+import br.com.devmobileaj.cotacaointeligente.presentation.components.ItemSkeletonLisCurrency
 import br.com.devmobileaj.cotacaointeligente.presentation.navigation.StateScreen
+import br.com.devmobileaj.cotacaointeligente.presentation.ui.theme.VerdeDark
 import br.com.devmobileaj.cotacaointeligente.presentation.uistate.UiStateRate
 import br.com.devmobileaj.cotacaointeligente.presentation.viewmodel.RateViewModel
 
@@ -69,7 +71,9 @@ fun Home(navController: NavController, rateViewModel: RateViewModel = hiltViewMo
         },
         floatingActionButton = {
             FloatingActionButton(
-                onClick = {navController.navigate(StateScreen.ANALISE)}
+                onClick = {navController.navigate(StateScreen.ANALISE)},
+                containerColor = VerdeDark,
+                contentColor = Color.White
             ) {
                 Row(
                     modifier = Modifier.padding(16.dp)
@@ -140,6 +144,14 @@ fun Home(navController: NavController, rateViewModel: RateViewModel = hiltViewMo
 
             when(uiStateRate){
                  is UiStateRate.Loading -> {
+
+                     LazyColumn(
+                          modifier = Modifier.fillMaxSize()
+                     ) {
+                          items(10){
+                              ItemSkeletonLisCurrency()
+                          }
+                     }
 
                  }
                  is UiStateRate.OnSucess -> {
