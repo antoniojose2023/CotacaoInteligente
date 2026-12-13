@@ -11,7 +11,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.GraphicEq
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -79,9 +81,9 @@ fun Home(navController: NavController, rateViewModel: RateViewModel = hiltViewMo
                     modifier = Modifier.padding(16.dp)
 
                 ) {
-                    Icon(imageVector = Icons.Filled.GraphicEq, contentDescription = "")
+                    Icon(imageVector = Icons.Filled.AutoAwesome, contentDescription = "")
                     Text(
-                        "Analisar",
+                        "Analisar com IA",
                         fontSize = 18.sp,
                         modifier = Modifier.padding(start = 10.0.dp, end = 10.dp)
                     )
@@ -102,19 +104,24 @@ fun Home(navController: NavController, rateViewModel: RateViewModel = hiltViewMo
 
                 Text(
                     "Filtros por moeda",
-                    modifier = Modifier.fillMaxWidth().background(Color.White, shape = RoundedCornerShape(8.dp)).padding(16.dp)
+                     fontSize = 18.sp,
+                     fontWeight = FontWeight.Bold,
+                     modifier = Modifier.fillMaxWidth().background(Color.LightGray, shape = RoundedCornerShape(topEnd = 8.dp, topStart = 8.dp)).padding(16.dp)
                 )
 
                 Row(
-                    modifier = Modifier.fillMaxWidth().background(Color.White, shape = RoundedCornerShape(8.dp)).padding(16.dp),
+                    modifier = Modifier.fillMaxWidth().background(Color.LightGray, shape = RoundedCornerShape(bottomEnd = 8.dp, bottomStart = 8.dp)).padding(16.dp),
                     horizontalArrangement = Arrangement.SpaceAround
                 ) {
 
                     OutlinedButton(
                         onClick = {
                             stateCurrency = "BRL"
-
-                        }
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                             containerColor = VerdeDark,
+                             contentColor = Color.White
+                        )
 
                     ) {
                         Text("BRL")
@@ -123,8 +130,11 @@ fun Home(navController: NavController, rateViewModel: RateViewModel = hiltViewMo
                     OutlinedButton(
                         onClick = {
                             stateCurrency = "USD"
-
-                        }
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = VerdeDark,
+                            contentColor = Color.White
+                        )
                     ) {
                         Text("USD")
                     }
@@ -132,8 +142,11 @@ fun Home(navController: NavController, rateViewModel: RateViewModel = hiltViewMo
                     OutlinedButton(
                         onClick = {
                             stateCurrency = "EUR"
-
-                        }
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = VerdeDark,
+                            contentColor = Color.White
+                        )
                     ) {
                         Text("EUR")
                     }

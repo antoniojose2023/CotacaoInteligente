@@ -82,7 +82,7 @@ fun Analise(
                         Icon(
                             Icons.Filled.ArrowCircleLeft, contentDescription = "Voltar",
                              modifier = Modifier.size(40.dp),
-                            tint = VerdeEscuro
+                             tint = VerdeEscuro
                         )
                     }
                 }
